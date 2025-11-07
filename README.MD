@@ -137,7 +137,7 @@ Vue3 + Element-Plus + Echarts + Axios + Vue-router + Vuex + Vant
 
 ## 项目链接
 
-- gitee：[https://gitee.com/whfuck/ylian-b2b](https://gitee.com/whfuck/ylian-b2b)
+- gitee：[https://gitee.com/worktjpu/ylian-b2b](https://gitee.com/worktjpu/ylian-b2b)
 - github：[https://github.com/worktjpu-ops/ylian-b2b](https://github.com/worktjpu-ops/ylian-b2b)
 
 
