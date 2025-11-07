@@ -1,0 +1,37 @@
+# 微信支付配置文档： https://powerwechat.artisan-cloud.com/zh/payment/index.html#userconfig%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E%EF%BC%9A
+payment:
+  appid: wxcxxxxxxxxxxxxxxx # 公众号appid、小程序appid、企业微信corpid等
+  mchId: 1705998765 # ArtisanCloud商户号
+  certPath: manifest/certs/wechat_pay_api_client_cert.pem # 证书路径
+  keyPath: manifest/certs/wechat_pay_api_client_key.pem # 证书私钥路径
+  serialNo: 4332439545ED8BDE148C26DEBxxxxxxxxxxxxxx
+  key: 390ce73387490abee521exxxxxxxxxx
+  mchApiV3Key: c2b5c0136433adbxxxxxxxxxxx
+  debug: false
+  sandbox: false
+
+# 小程序配置文档： https://powerwechat.artisan-cloud.com/zh/mini-program/index.html
+miniProgram:
+  default: wxcxxxxxxxxxxxxxx1
+  wxcxxxxxxxxxxxxxx1:
+    appid: wxcxxxxxxxxxxxxxx1
+    secret: 688b1f065a2d040419xxxxxxxxxxxxxxx
+    token:
+    aesKey:
+    debug: false
+  wxcxxxxxxxxxxxxxx2:
+    appid: wxcxxxxxxxxxxxxxx2
+    secret: e36dddf252f6c804b5xxxxxxxxxxxxxx
+    token: d8a1bb29b56923185bcxxxxxxxxxxx
+    aesKey: X6TRCvPkUCiuBbdzXQtpNCZxxxxxxxxxxxxxx
+    debug: false
+    b2b:
+      mchId: 1700000000
+      appKey: O391QwkD4b587zXhxxxxxxxxxxxxxxxxx
+      sandboxAppKey: GfkaVt0PLoNvASGtExxxxxxxxxxxxxxx
+      sandbox: false
+
+# 公众号配置文档： https://powerwechat.artisan-cloud.com/zh/official-account/index.html
+offiaccount:
+  appid: xxxxx
+  secret: xxxxx

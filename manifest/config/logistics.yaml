@@ -1,0 +1,9 @@
+kuaidi100:
+  key: ""
+  customer: ""
+  secret: ""
+  userid: ""
+  mapTrackUrl: "https://poll.kuaidi100.com/poll/maptrack.do"
+  mapTrackSubUrl: "https://poll.kuaidi100.com/pollmap"
+
+  mapTrackPollUrl: "/s/v1/trade/logistics/mapPoll"

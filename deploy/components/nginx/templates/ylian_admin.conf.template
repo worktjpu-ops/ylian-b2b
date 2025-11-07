@@ -1,0 +1,28 @@
+server {
+    listen       ${NGINX_PORT};
+    listen       ${NGINX_HTTPS_PORT} ssl;
+    http2 on;
+    server_name ${ADMIN_DOMAIN};
+
+    include conf.d/global.d/ssl.conf;
+    set $frontend_upstream http://ylian_admin_pc;
+    set $backend_upstream http://ylian:8000;
+
+    location ~ ^/y/ {
+        proxy_pass $backend_upstream;
+        include conf.d/include/proxy-headers.conf;
+        include conf.d/include/response-headers.conf;
+    }
+    include conf.d/include/swagger-ui.conf;
+
+    location / {
+        try_files $uri $uri/ @admin_pc;
+    }
+
+    location @admin_pc {
+        proxy_pass $frontend_upstream;
+        include conf.d/global.d/gzip.conf;
+        include conf.d/include/proxy-headers.conf;
+        include conf.d/include/response-headers.conf;
+    }
+}

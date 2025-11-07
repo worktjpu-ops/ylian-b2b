@@ -1,0 +1,32 @@
+limit:
+  - url: "/v1/account/sms"
+    limit: 5
+    burst: 5
+    waitTimeOut: 10
+    cacheTimeOut: 60
+
+  - url: "/v1/account/login"
+    limit: 5
+    burst: 5
+    waitTimeOut: 10
+    cacheTimeOut: 60
+
+
+  - url: "/v1/account/login/sms"
+    limit: 5
+    burst: 5
+    waitTimeOut: 10
+    cacheTimeOut: 60
+
+
+  - url: "/b/v1/account/register"
+    limit: 5
+    burst: 5
+    waitTimeOut: 10
+    cacheTimeOut: 60
+
+  - url: "/s/v1/account/register"
+    limit: 5
+    burst: 5
+    waitTimeOut: 10
+    cacheTimeOut: 60

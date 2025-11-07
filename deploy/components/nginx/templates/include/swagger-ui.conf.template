@@ -1,0 +1,12 @@
+location /swagger-ui/ {
+    proxy_pass $backend_upstream;
+    include conf.d/include/proxy-headers.conf;
+    include conf.d/include/response-headers.conf;
+}
+
+location /api.json {
+    proxy_pass $backend_upstream;
+    include conf.d/include/proxy-headers.conf;
+    include conf.d/include/response-headers.conf;
+}
+

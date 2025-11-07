@@ -1,0 +1,22 @@
+server {
+    listen       ${NGINX_PORT} default_server;
+    listen       ${NGINX_HTTPS_PORT} ssl;
+    http2 on;
+    server_name ${WWW_DOMAIN};
+
+    include conf.d/global.d/ssl.conf;
+    #access_log  /var/log/nginx/host.access.log  main;
+
+    location / {
+        root  /usr/share/nginx/www;
+        add_header trace-id $otel_trace_id;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains";
+    }
+
+    # redirect server error pages to the static page /50x.html
+    #
+    error_page   500 502 503 504  /50x.html;
+    location = /50x.html {
+        root   /usr/share/nginx/html;
+    }
+}

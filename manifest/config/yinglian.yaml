@@ -1,0 +1,11 @@
+login:
+  maxLoginFailCount: 5                           # 最大登录失败次数
+  loginFailLockTime: 60                          # 登录失败锁定时间,单位秒
+shareCode:
+  expireTime: 0                                  # 分享码过期时间,单位秒
+
+# 信任来源 ip
+trustedProxies:
+  - "127.0.0.1/32"
+  - "::1/128"
+  - "192.168.0.0/16"

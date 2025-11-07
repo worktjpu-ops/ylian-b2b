@@ -1,0 +1,28 @@
+server {
+    listen       ${NGINX_PORT};
+    listen       ${NGINX_HTTPS_PORT} ssl;
+    http2 on;
+    server_name ${BUYER_DOMAIN};
+
+    include conf.d/global.d/ssl.conf;
+    set $frontend_upstream http://ylian_h5_buyer;
+    set $backend_upstream http://ylian:8000;
+
+    location ~ ^/b/ {
+        proxy_pass $backend_upstream;
+        include conf.d/include/proxy-headers.conf;
+        include conf.d/include/response-headers.conf;
+    }
+    include conf.d/include/swagger-ui.conf;
+
+    location / {
+        try_files $uri $uri/ @h5_buyer;
+    }
+
+    location @h5_buyer {
+        proxy_pass $frontend_upstream;
+        include conf.d/global.d/gzip.conf;
+        include conf.d/include/proxy-headers.conf;
+        include conf.d/include/response-headers.conf;
+    }
+}

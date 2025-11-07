@@ -1,0 +1,15 @@
+jwt:
+  # 认证信息Http请求头
+  tokenHeader: "Authorization"
+
+  # 认证信息Http请求头
+  tokenPrefix: "Bearer "
+
+  # token secret
+  tokenSecret: "6rizyzqnf988hrmdvh4qjxmxxto0orzu"
+
+  # 过期时间 单位秒
+  tokenTtl: 360000
+
+  # 刷新时间 单位秒
+  tokenRefreshTtl: 20160

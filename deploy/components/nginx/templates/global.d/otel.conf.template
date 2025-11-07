@@ -1,0 +1,9 @@
+otel_exporter {
+    endpoint   otelcol:4317;
+}
+
+otel_trace         on;
+otel_service_name  $SERVICE_NAME;
+otel_trace_context propagate;
+# otel_span_name     $uri;
+otel_span_attr deployment.environment ${ENVIRONMENT};

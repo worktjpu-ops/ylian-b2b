@@ -1,0 +1,13 @@
+ssl_certificate            /etc/nginx/ssl/full.pem;
+ssl_certificate_key        /etc/nginx/ssl/key.pem;
+
+ssl_buffer_size            16k;
+ssl_protocols              TLSv1.2 TLSv1.3;
+ssl_ecdh_curve             X25519:P-256:P-384:P-224:P-521;
+ssl_ciphers                EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256::!MD5;
+ssl_prefer_server_ciphers  on;
+ssl_session_timeout        3h;
+
+if ($scheme = http) {
+    return 301 https://$host$request_uri;
+}

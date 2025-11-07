@@ -1,0 +1,18 @@
+pay:
+  type: "yop"
+  # 分账时间，单位 s，默认 3 天
+  accountSplitTime: 259200
+
+credit:
+  # 赊账支付额度
+  total: 500000
+
+yop:
+  appKey: ""
+  appNo: ""
+  testNo: "" # 测试商户
+  receiverNo: "" # 分账接收方
+#  wxMerchantNo: "712291270" # 商户号，微信支付被风控时，可切换这个风控号码, 已被风控 712291805 712291269
+
+  priKey: ""
+  yopPubKey: ""

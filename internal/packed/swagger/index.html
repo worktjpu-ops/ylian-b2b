@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="SwaggerUI"/>
+    <title>SwaggerUI</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net.cn/npm/swagger-ui-dist@5/swagger-ui.css"/>
+</head>
+<body>
+<div id="swagger-ui"></div>
+<script src="https://cdn.jsdelivr.net.cn/npm/swagger-ui-dist@5/swagger-ui-bundle.js" crossorigin></script>
+<script>
+    function saveAccessToken(access_token) {
+        ui.authActions.preAuthorizeImplicit({
+            auth: {
+                schema: {
+                    type: 'http',
+                    in: 'header',
+                    name: 'Authorication',
+                    get: function(key) {
+                        return this[key];
+                    },
+                },
+                name: 'bearerAuth',
+                value: access_token,
+            },
+            token: {},
+            isValid: true,
+        });
+    }
+
+    function refreshToken(url) {
+        const refreshToken = localStorage.getItem('refresh_token');
+        if (!refreshToken) {
+            return
+        }
+        return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({"refresh_token": refreshToken})
+        }).then(response => response.json())
+            .then(result => {
+                if (result.data) {
+                    saveAccessToken(result.data.access_token);
+                }
+            })
+    }
+
+    window.onload = () => {
+        window.ui = SwaggerUIBundle({
+            url: '/api.json',
+            dom_id: '#swagger-ui',
+            deepLinking: false,
+            persistAuthorization: true,
+            validatorUrl: 'none',
+            requestSnippetsEnabled: true,
+            defaultModelsExpandDepth: -1,
+            filter: true,
+            tryItOutEnabled: true,
+            withCredentials: true,
+            // requestInterceptor: request => {
+            //
+            // },
+            responseInterceptor: response => {
+                if (response.url.indexOf('/account/login') > -1 && response.body.code === 0) {
+                    saveAccessToken(response.body.data.access_token)
+                    localStorage.setItem('refresh_token', response.body.data.refresh_token);
+                    response.text = JSON.stringify(response.body.data)
+                    response.data = response.text
+                    response.body = response.body.data
+                }
+                if (response.status === 401 || response.body.code === 401) {
+                    refreshToken(response.url.replace(/\/v1\/.*/gm, "/v1/account/token/refresh")).then(() => {
+                        response.text = response.text.replace(/("msg":")([^"]*)(")/, '$1token 已自动刷新，请重试即可!$3');
+                    }).catch(error => console.log('error', error));
+                }
+            },
+            requestSnippets: {
+                generators: {
+                    curl_bash: {
+                        title: "cURL (bash)",
+                        syntax: "bash"
+                    },
+                },
+                defaultExpanded: false,
+                languages: ["curl_bash"],
+            }
+        });
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.git*
+logs/
+docs/
+tests/
+resource/local-data/
+# 排除一下过大的文件
+manifest/sql/sys_yeepay_bank_branch.sql
+manifest/sql/yinlian.sql
+manifest/sql/sys_yeepay_bank.sql
+manifest/sql/sys_express_base.sql

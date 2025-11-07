@@ -1,0 +1,24 @@
+template:
+  login:
+    signName: "颖链"
+    templateCode: ""
+  pwd:
+    signName: "颖链"
+    templateCode: ""
+  certSuccess:
+    signName: "颖链"
+    templateCode: ""
+  certFail:
+    signName: "颖链"
+    templateCode: ""
+  certBuyerSuccess:
+    signName: "颖链"
+    templateCode: ""
+  certBuyerFail:
+    signName: "颖链"
+    templateCode: ""
+sms:
+  aliyun:
+    accessKeyId: ""
+    accessKeySecret: ""
+    endpoint: ""

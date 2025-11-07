@@ -1,0 +1,147 @@
+x-app: &x-app
+  restart: always
+  networks:
+    - ylian-b2b-network
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "50m"
+      max-file: "15"
+
+services:
+  pgsql:
+    <<: *x-app
+    image: postgres:14.5
+    container_name: b2b-pgsql
+    environment:
+      TZ: Asia/Shanghai
+      POSTGRES_USER: ${PGSQL_USER}
+      POSTGRES_PASSWORD: ${PGSQL_PASS}
+      POSTGRES_DB: ${PGSQL_DB}
+    volumes:
+      - ylian-pgsql:/var/lib/postgresql/data
+    ports:
+      - "1${PGSQL_PORT}:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${PGSQL_USER}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    <<: *x-app
+    image: redis:7
+    container_name: b2b-redis
+    volumes:
+      - ylian-redis:/data
+    ports:
+      - "1${REDIS_PORT}:6379"
+    environment:
+      TZ: Asia/Shanghai
+    command: redis-server --requirepass ${REDIS_PASS}
+  ylian:
+    <<: *x-app
+    image: ${YLIAN_IMAGE}
+    container_name: b2b-service
+    hostname: b2b-service
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-develop}
+      TZ: Asia/Shanghai
+      OTEL_ENDPOINT: otelcol:4317
+      BUYER_DOMAIN: ${BUYER_DOMAIN}:${NGINX_HTTPS_PORT:-443}
+      SELLER_PC_DOMAIN: ${SELLER_PC_DOMAIN}:${NGINX_HTTPS_PORT:-443}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}:${NGINX_HTTPS_PORT:-443}
+    volumes:
+      - ${DATA_PATH}/ylian/data:/app/data
+      - ${DATA_PATH}/ylian/logs:/app/logs
+
+  ylian_cron:
+    <<: *x-app
+    image: ${YLIAN_IMAGE}
+    container_name: b2b-cron
+    hostname: b2b-cron
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-develop}
+      TZ: Asia/Shanghai
+      OTEL_ENDPOINT: otelcol:4317
+    volumes:
+      - ${DATA_PATH}/ylian/data:/app/data
+      - ${DATA_PATH}/ylian_cron/logs:/app/logs
+    command: [ "/app/ylian", "cron", "--service.name=ylian_cron" ]
+
+  ylian_h5_buyer:
+    <<: *x-app
+    image: ${YLIAN_H5_BUYER_IMAGE}
+    hostname: ylian_h5_buyer
+    container_name: b2b-h5-buyer
+    environment:
+      SERVICE_NAME: "nginx_h5_buyer"
+      ENVIRONMENT: ${ENVIRONMENT:-develop}
+      TZ: Asia/Shanghai
+
+  ylian_pc_seller:
+    <<: *x-app
+    image: ${YLIAN_PC_SELLER_IMAGE}
+    hostname: b2b-pc-seller
+    container_name: b2b-pc-seller
+    environment:
+      SERVICE_NAME: "nginx_pc_seller"
+      ENVIRONMENT: ${ENVIRONMENT:-develop}
+      TZ: Asia/Shanghai
+
+  ylian_admin_pc:
+    <<: *x-app
+    image: ${YLIAN_ADMIN_PC_IMAGE}
+    hostname: b2b-admin-pc
+    container_name: b2b-admin-pc
+    environment:
+      SERVICE_NAME: "nginx_pc_admin"
+      ENVIRONMENT: ${ENVIRONMENT:-develop}
+      TZ: Asia/Shanghai
+
+  nginx:
+    <<: *x-app
+    image: nginx:stable-alpine-otel
+    container_name: b2b-nginx
+    ports:
+      - "${NGINX_PORT:-80}:${NGINX_PORT:-80}"
+      - "${NGINX_HTTPS_PORT:-443}:${NGINX_HTTPS_PORT:-443}"
+    environment:
+      SERVICE_NAME: ${SERVICE_NAME:-nginx}
+      ENVIRONMENT: ${ENVIRONMENT:-develop}
+      TZ: Asia/Shanghai
+      NGINX_PORT: ${NGINX_PORT:-80}
+      NGINX_HTTPS_PORT: ${NGINX_HTTPS_PORT:-443}
+      BUYER_DOMAIN: ${BUYER_DOMAIN}
+      SELLER_PC_DOMAIN: ${SELLER_PC_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+    volumes:
+      - ./components/nginx/templates:/etc/nginx/templates:ro
+      - ./components/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./components/nginx/ssl:/etc/nginx/ssl
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    labels:
+      - sh.acme.autoload.domain=yinglianai.com
+
+networks:
+  ylian-b2b-network:
+    external: true
+    name: ylian-b2b-network
+volumes:
+  ylian-pgsql:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '${DATA_PATH}/pgsql'
+  ylian-redis:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '${DATA_PATH}/redis'

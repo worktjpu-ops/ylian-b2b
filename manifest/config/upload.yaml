@@ -1,0 +1,17 @@
+upload:
+  type: "aliyun"
+  sign_expire_sec: 300 # 表单上传签名过期时间 s
+
+  image:
+    max_size: 33554432 # 2M
+    allow_types: [ "image/jpg","image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp" ]
+  video:
+    max_size: 2097152 # 2M
+    allow_types: [ "image/mp4", ]
+
+oss:
+  aliyun:
+#    accessKeyId: ""
+#    accessKeySecret: ""
+    endpoint: "https://oss-cn-shenzhen.aliyuncs.com"
+#    bucket: "oss-ylzn-tst"
